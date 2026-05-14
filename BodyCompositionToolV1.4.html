@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Body Attribute Sliders</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      max-width: 600px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .slider-container {
+      margin-bottom: 30px;
+    }
+    .labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input[type=range] {
+      width: 100%;
+    }
+    .value {
+      text-align: center;
+      margin-top: 5px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h2>Adjust Attributes</h2>
+
+  <div class="slider-container">
+    <div class="labels">
+      <span>Short</span>
+      <span>Tall</span>
+    </div>
+    <input id="height" type="range" min="0" max="100" value="50" oninput="updateValue(this)">
+    <div class="value">50%</div>
+  </div>
+
+  <div class="slider-container">
+    <div class="labels">
+      <span>Lean legs</span>
+      <span>Muscular legs</span>
+    </div>
+    <input id="legs" type="range" min="0" max="100" value="50" oninput="updateValue(this)">
+    <div class="value">50%</div>
+  </div>
+
+  <div class="slider-container">
+    <div class="labels">
+      <span>Medium slim waist</span>
+      <span>Ultra slim waist</span>
+    </div>
+    <input id="waist" type="range" min="0" max="100" value="50" oninput="updateValue(this)">
+    <div class="value">50%</div>
+  </div>
+
+  <div class="slider-container">
+    <div class="labels">
+      <span>Small glutes</span>
+      <span>Big glutes</span>
+    </div>
+    <input id="glutes" type="range" min="0" max="100" value="50" oninput="updateValue(this)">
+    <div class="value">50%</div>
+  </div>
+
+  <div class="slider-container">
+    <div class="labels">
+      <span>Small boobs</span>
+      <span>Big boobs</span>
+    </div>
+    <input id="boobs" type="range" min="0" max="100" value="50" oninput="updateValue(this)">
+    <div class="value">50%</div>
+  </div>
+
+  <div class="slider-container">
+    <div class="labels">
+      <span>Regular tummy</span>
+      <span>Ab lines</span>
+    </div>
+    <input id="tummy" type="range" min="0" max="100" value="50" oninput="updateValue(this)">
+    <div class="value">50%</div>
+  </div>
+
+  <script>
+    function updateValue(slider) {
+      slider.nextElementSibling.textContent = slider.value + "%";
+      enforceLogic(slider.id);
+    }
+
+    function enforceLogic(changedId) {
+      let height = document.getElementById("height");
+      let glutes = document.getElementById("glutes");
+      let boobs = document.getElementById("boobs");
+      let legs = document.getElementById("legs");
+      let waist = document.getElementById("waist");
+      let tummy = document.getElementById("tummy");
+
+      // Reciprocal proportional logic
+      if (changedId === "glutes") {
+        boobs.value = 100 - glutes.value;
+        height.value = 100 - glutes.value;
+      } else if (changedId === "boobs") {
+        glutes.value = 100 - boobs.value;
+      } else if (changedId === "height") {
+        glutes.value = 100 - height.value;
+      } else if (changedId === "waist") {
+        tummy.value = 100 - waist.value;
+      } else if (changedId === "tummy") {
+        waist.value = 100 - tummy.value;
+      }
+
+      // Max 3 sliders rule
+      let sliders = [height, legs, waist, glutes, boobs, tummy];
+      let maxed = sliders.filter(s => s.value == 100);
+
+      if (maxed.length > 3) {
+        let last = document.getElementById(changedId);
+        last.value = 70;
+      }
+
+      // Update displayed values
+      sliders.forEach(s => {
+        s.nextElementSibling.textContent = s.value + "%";
+      });
+    }
+  </script>
+</body>
+</html>
